@@ -3,89 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10121b">
-  <title>Function → Sound</title>
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="Generate short Discord username ideas and track your manual checks.">
+  <title>Shortname Scout — Discord username ideas</title>
   <style>
-    :root{color-scheme:dark;--bg:#10121b;--panel:#191c29;--line:#303449;--text:#f4f3fa;--muted:#a3a6bb;--mint:#78f0c2;--purple:#b7a4ff;--pink:#ff8eb2}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#252343 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    main{width:min(980px,calc(100% - 32px));margin:0 auto;padding:56px 0 64px}.eyebrow{color:var(--mint);font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;letter-spacing:-.06em;margin:12px 0 16px}.gradient{background:linear-gradient(100deg,var(--mint),var(--purple) 70%);color:transparent;background-clip:text}.intro{max-width:620px;color:var(--muted);font-size:1.08rem;margin-bottom:32px}.card{background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 18px 60px #0002}.card h2{font-size:1.05rem;margin:0 0 14px}.label{display:block;color:var(--muted);font-size:.88rem;margin-bottom:8px}input[type=text],input[type=number]{width:100%;border:1px solid var(--line);border-radius:11px;background:#10121b;color:var(--text);padding:13px 14px;font:inherit;outline:none}input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #b7a4ff22}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button,.upload{border:0;border-radius:11px;background:var(--mint);color:#10121b;padding:11px 17px;font:700 .95rem system-ui;cursor:pointer;transition:transform .15s,filter .15s}button:hover,.upload:hover{transform:translateY(-1px);filter:brightness(1.06)}button.secondary,.upload{background:#292c3d;color:var(--text);border:1px solid var(--line)}button.stop{background:#ff8eb2;color:#24111a}.upload input{display:none}.hint,.status,.note{font-size:.86rem;color:var(--muted)}.status{min-height:1.4em;margin-top:10px}.error{color:#ff9ab3}.good{color:var(--mint)}canvas{display:block;width:100%;height:230px;border:1px solid var(--line);border-radius:12px;background:#10121b}.small-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.small-title span{color:var(--muted);font-size:.84rem}.playrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.playrow .note{flex:1;min-width:220px}.hidden{display:none!important}.footer{color:#74788f;font-size:.8rem;margin-top:24px}@media(max-width:600px){main{padding-top:36px}.card{padding:18px}.row{grid-template-columns:1fr}}
+    :root{color-scheme:dark;--bg:#0b1018;--panel:#111a25;--panel2:#0e1721;--line:#253443;--text:#edf5f8;--muted:#91a5b4;--teal:#58e0c1;--blue:#85baff;--pink:#ff829e;--gold:#ffcc7a;--green:#73e5a5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -10%,#17403d66,transparent 42%),radial-gradient(ellipse at 10% 25%,#17294a55,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}main{width:min(1120px,calc(100% - 32px));margin:auto;padding:40px 0 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:48px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}.logo{display:grid;place-items:center;width:37px;height:37px;border:1px solid #58e0c155;border-radius:12px;background:#58e0c11a;color:var(--teal);font-size:20px}.tag{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:12px}.hero{max-width:760px;margin-bottom:30px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.065em;margin:12px 0 15px}.accent{color:var(--teal)}.hero p{max-width:680px;color:var(--muted);font-size:17px;margin:0}.notice{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;margin:26px 0 20px;border:1px solid #ffcc7a44;border-radius:14px;background:#ffcc7a0c;color:#e8d6b3;font-size:13px}.notice strong{color:var(--gold)}.notice-icon{color:var(--gold);font-size:18px;line-height:1}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;align-items:start}.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121c28f5,#101721f5);box-shadow:0 20px 70px #0002}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}h2{font-size:15px;letter-spacing:-.02em;margin:0}.subtle{color:var(--muted);font-size:12px}.controls{padding:18px 20px 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field select,.field input{width:100%;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);outline:none}.field select:focus,.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #58e0c11a}.checks{display:flex;gap:16px;margin:15px 0;color:var(--muted);font-size:12px}.checks label{display:flex;align-items:center;gap:7px}.checks input{accent-color:var(--teal)}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:#172330;color:var(--text);font-weight:700;font-size:12px;transition:.15s}.btn:hover{border-color:#50687a;transform:translateY(-1px)}.btn.primary{border-color:transparent;background:var(--teal);color:#071611}.btn.primary:hover{filter:brightness(1.06)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.small{min-height:30px;padding:5px 8px;font-size:11px}.btn.available{color:var(--green);border-color:#73e5a544}.btn.taken{color:var(--pink);border-color:#ff829e44}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{padding:11px;border:1px solid var(--line);border-radius:11px;background:#0c141d}.stat b{display:block;font-size:20px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.feed{min-height:365px;max-height:490px;overflow:auto;padding:5px 16px}.empty{display:grid;place-items:center;min-height:345px;color:var(--muted);text-align:center;font-size:13px}.empty-icon{font-size:26px;margin-bottom:8px}.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #25344399;animation:appear .2s ease-out}.entry:last-child{border-bottom:0}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.username{font-size:16px;font-weight:750;letter-spacing:.01em}.meta{color:var(--muted);font-size:10px;margin-top:2px}.entry-actions{display:flex;align-items:center;gap:5px}.badge{display:inline-flex;align-items:center;gap:5px;border:1px solid #85baff33;border-radius:999px;padding:4px 8px;color:var(--blue);font-size:10px;white-space:nowrap}.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.badge.available{color:var(--green);border-color:#73e5a544}.badge.taken{color:var(--pink);border-color:#ff829e44}.side{display:grid;gap:18px}.how{padding:17px 19px}.how p{color:var(--muted);font-size:12px;margin:9px 0 14px}.steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:24px 1fr;gap:9px;color:var(--muted);font-size:11px}.stepnum{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:7px;color:var(--teal);font-weight:800}.step b{display:block;color:var(--text);font-size:12px;margin-bottom:2px}.log{max-height:230px;overflow:auto;padding:12px 16px;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a6bbc4}.log-line{border-bottom:1px solid #25344355;padding:3px 0}.log-time{color:#607988}.log strong{color:var(--teal);font-weight:600}.privacy{padding:12px 15px;border:1px solid #58e0c122;border-radius:12px;color:#a9c2bd;background:#58e0c108;font-size:11px}.footer{margin-top:24px;color:#6d8491;font-size:11px;text-align:center}.hide{display:none!important}@media(max-width:780px){main{padding-top:25px}.top{margin-bottom:35px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.feed{max-height:400px}}@media(max-width:540px){.top{align-items:flex-start;margin-bottom:32px}.tag{font-size:10px}.side{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.card-head{padding:15px}.controls{padding:15px}.feed{padding:5px 12px}.entry{grid-template-columns:1fr}.entry-actions{justify-content:flex-start}.actions .btn{flex:1}.hero p{font-size:15px}}
   </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">A little math, a little music</div>
-  <h1>Make a function<br><span class="gradient">sound like something.</span></h1>
-  <p class="intro">Type a formula or upload a clear picture of one. We’ll plot it, then turn its values into changing notes—right in your browser.</p>
-
-  <section class="card" aria-labelledby="input-heading">
-    <h2 id="input-heading">1. Enter a function</h2>
-    <label class="label" for="formula">Function of x</label>
-    <input id="formula" type="text" spellcheck="false" value="sin(x)" placeholder="Try: sin(x) * 2">
-    <div class="actions">
-      <button id="plotBtn">Plot function</button>
-      <label class="upload">Read from image<input id="imageInput" type="file" accept="image/*"></label>
-    </div>
-    <div id="status" class="status" role="status" aria-live="polite">Try sin(x), x^2, or 2*sin(3*x).</div>
-    <p class="hint">Supported: + − × ÷, powers (^), parentheses, x, pi, e, and sin, cos, tan, sqrt, abs, log, exp. OCR is a first draft—check the recognized formula before plotting.</p>
-  </section>
-
-  <section class="card" aria-labelledby="plot-heading">
-    <div class="small-title"><h2 id="plot-heading">2. Your curve</h2><span id="plotLabel">y = sin(x)</span></div>
-    <canvas id="plot" aria-label="Graph of the entered function"></canvas>
-  </section>
-
-  <section class="card" aria-labelledby="sound-heading">
-    <h2 id="sound-heading">3. Hear it</h2>
-    <div class="row">
-      <div><label class="label" for="xmin">Start x</label><input id="xmin" type="number" value="-6.28" step="0.1"></div>
-      <div><label class="label" for="xmax">End x</label><input id="xmax" type="number" value="6.28" step="0.1"></div>
-    </div>
-    <div class="actions playrow">
-      <button id="playBtn">▶ Play sound</button><button id="stopBtn" class="secondary stop">■ Stop</button>
-      <span class="note">As x moves across the range, function height controls pitch. Values are safely mapped into audible notes.</span>
-    </div>
-  </section>
-  <p class="footer">Audio and graph processing happen locally in your browser. Image text recognition uses the Tesseract.js library loaded from its public CDN.</p>
+  <header class="top"><div class="brand"><span class="logo" aria-hidden="true">⌕</span>shortname scout</div><span class="tag">LOCAL IDEA GENERATOR · NO DISCORD API</span></header>
+  <section class="hero"><div class="eyebrow">Find your next handle</div><h1>Short names.<br><span class="accent">Fresh ideas.</span></h1><p>Scout generates short username ideas and keeps a live activity log as it works. You decide which ones to verify in Discord—availability is never guessed or faked.</p></section>
+  <div class="notice" role="note"><span class="notice-icon">ⓘ</span><div><strong>Honest by design:</strong> Discord does not offer a public username-availability API. This page only creates ideas in your browser; it does not contact Discord or claim a name is available. Verify candidates yourself in Discord, then record what you found.</div></div>
+  <div class="layout">
+    <section class="card" aria-labelledby="results-title">
+      <div class="card-head"><div><h2 id="results-title">Candidate stream</h2><div class="subtle" id="runState">Ready when you are</div></div><span class="badge" id="liveBadge">Ideas only</span></div>
+      <div class="controls">
+        <div class="fields">
+          <div class="field"><label for="length">Name length</label><select id="length"><option value="3">3 characters — very short</option><option value="4" selected>4 characters — short</option><option value="5">5 characters</option><option value="6">6 characters</option></select></div>
+          <div class="field"><label for="style">Character style</label><select id="style"><option value="mixed">Letters + numbers</option><option value="letters">Letters only</option><option value="dots">Letters + underscore</option></select></div>
+        </div>
+        <div class="checks"><label><input id="uniqueOnly" type="checkbox" checked> Avoid repeats</label><label><input id="autoStop" type="checkbox" checked> Stop on my manual “available” mark</label></div>
+        <div class="actions"><button class="btn primary" id="startBtn">▶ Start idea hunt</button><button class="btn" id="pauseBtn" disabled>Ⅱ Pause</button><button class="btn" id="clearBtn">Clear list</button></div>
+        <div class="stats"><div class="stat"><b id="countStat">0</b><span>Ideas generated</span></div><div class="stat"><b id="checkedStat">0</b><span>Manually checked</span></div><div class="stat"><b id="availableStat">0</b><span>Marked available</span></div></div>
+      </div>
+      <div class="feed" id="feed" aria-live="polite"><div class="empty" id="empty"><div><div class="empty-icon">✳</div>Start an idea hunt to see each candidate appear here.<br>Every result begins as <b>Unverified</b>.</div></div></div>
+    </section>
+    <aside class="side">
+      <section class="card"><div class="card-head"><h2>How verification works</h2><span class="subtle">Your call</span></div><div class="how"><p>We keep idea generation separate from Discord availability checks.</p><div class="steps"><div class="step"><span class="stepnum">1</span><div><b>Generate candidates</b>Names are made locally, right in this page.</div></div><div class="step"><span class="stepnum">2</span><div><b>Check with Discord</b>Use Discord’s official app or website to verify a username.</div></div><div class="step"><span class="stepnum">3</span><div><b>Record your result</b>Mark it available or taken here. The label explicitly says it was checked manually.</div></div></div></div></section>
+      <section class="card"><div class="card-head"><h2>Activity log</h2><button class="btn small" id="clearLogBtn">Clear</button></div><div class="log" id="log" role="log" aria-live="polite"><div class="log-line"><span class="log-time">[ready]</span> Waiting to generate ideas.</div></div></section>
+      <div class="privacy">🔒 <b>Private by default.</b> Candidate generation and this activity log stay in your browser tab. No username queries are sent to a server.</div>
+    </aside>
+  </div>
+  <footer class="footer">Shortname Scout is an independent idea tool, not affiliated with or endorsed by Discord. “Available” and “Taken” are user-reported statuses, not automatic checks.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 (() => {
-  const formula = document.querySelector('#formula');
-  const status = document.querySelector('#status');
-  const canvas = document.querySelector('#plot');
-  const ctx = canvas.getContext('2d');
-  let parsed = null, audio = null, oscillator = null, gain = null, animation = 0;
-
-  // Small allow-listed expression parser; never evaluates user text as JavaScript.
-  function compile(source) {
-    const s = source.replace(/π/g, 'pi').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
-    const tokens = s.match(/\s*(?:(\d+(?:\.\d*)?(?:e[+-]?\d+)?)|(sin|cos|tan|sqrt|abs|log|exp|pi|e|x)|([()+\-*/^])|(\.\d+))/igy);
-    if (!tokens) throw Error('Enter a math expression, such as sin(x) or x^2.');
-    const cleaned = tokens.map(t => t.trim()).filter(Boolean);
-    const compact = s.replace(/\s+/g,'');
-    if (cleaned.join('').toLowerCase() !== compact.toLowerCase()) throw Error('That expression has a character or function I don’t recognize.');
-    let i=0;
-    function peek(){return cleaned[i]}
-    function take(){return cleaned[i++]}
-    function expression(){let node=term();while(peek()==='+'||peek()==='-'){const op=take(),a=node,b=term();node=x=>op==='+'?a(x)+b(x):a(x)-b(x)}return node}
-    function term(){let node=power();while(peek()==='*'||peek()==='/'){const op=take(),a=node,b=power();node=x=>op==='*'?a(x)*b(x):a(x)/b(x)}return node}
-    function power(){let node=unary();if(peek()==='^'){take();const a=node,b=power();node=x=>Math.pow(a(x),b(x))}return node}
-    function unary(){if(peek()==='+'){take();return unary()}if(peek()==='-'){take();const a=unary();return x=>-a(x)}return atom()}
-    function atom(){const t=take();if(t===undefined)throw Error('The expression looks incomplete.');if(t==='('){const n=expression();if(take()!==')')throw Error('Add a closing parenthesis.');return n}if(/^\d|^\.\d/.test(t)){const n=Number(t);return()=>n}if(t.toLowerCase()==='x')return x=>x;if(t.toLowerCase()==='pi')return()=>Math.PI;if(t.toLowerCase()==='e')return()=>Math.E;if(/^(sin|cos|tan|sqrt|abs|log|exp)$/i.test(t)){if(take()!=='(')throw Error('Put parentheses after '+t+'.');const a=expression();if(take()!==')')throw Error('Add a closing parenthesis.');const fn={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,log:Math.log,exp:Math.exp}[t.toLowerCase()];return x=>fn(a(x))}throw Error('I couldn’t read that part of the expression.')}
-    const fn=expression();if(i!==cleaned.length)throw Error('Check the expression near “'+peek()+'”.');return x=>{const y=fn(x);return Number.isFinite(y)?y:NaN}
+  const $ = (s) => document.querySelector(s);
+  const feed = $('#feed'), log = $('#log'), startBtn = $('#startBtn'), pauseBtn = $('#pauseBtn');
+  const used = new Set();
+  let running = false, timer = null, count = 0, checked = 0, available = 0;
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+  function stamp(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+  function writeLog(message){const line=document.createElement('div');line.className='log-line';const time=document.createElement('span');time.className='log-time';time.textContent='['+stamp()+'] ';line.append(time,document.createTextNode(message));log.prepend(line);while(log.children.length>70)log.lastElementChild.remove()}
+  function candidate(){const n=Number($('#length').value),style=$('#style').value;let chars=alphabet;if(style==='mixed')chars+='0123456789';if(style==='dots')chars+='_';let name='';for(let i=0;i<n;i++)name+=chars[Math.floor(Math.random()*chars.length)];return name}
+  function updateStats(){$('#countStat').textContent=count;$('#checkedStat').textContent=checked;$('#availableStat').textContent=available}
+  function setRunning(value){running=value;startBtn.disabled=value;pauseBtn.disabled=count===0&&!value;pauseBtn.textContent=value?'Ⅱ Pause':'▶ Resume';$('#runState').textContent=value?'Generating local username ideas…':count?'Paused · '+count+' ideas generated':'Ready when you are';$('#liveBadge').textContent=value?'Generating':'Ideas only';$('#liveBadge').className='badge'+(value?' available':'')}
+  function stop(reason){clearTimeout(timer);timer=null;setRunning(false);if(reason)writeLog(reason)}
+  function addCandidate(){if(!running)return;let name=candidate(),attempts=0;if($('#uniqueOnly').checked){while(used.has(name)&&attempts++<100)name=candidate()}used.add(name);count++;const empty=$('#empty');if(empty)empty.remove();
+    const row=document.createElement('article');row.className='entry';row.dataset.status='unverified';row.dataset.name=name;
+    const info=document.createElement('div');const title=document.createElement('div');title.className='username';title.textContent=name;const meta=document.createElement('div');meta.className='meta';meta.textContent='Generated locally · '+stamp();info.append(title,meta);
+    const tools=document.createElement('div');tools.className='entry-actions';const badge=document.createElement('span');badge.className='badge';badge.textContent='Unverified';
+    const copy=document.createElement('button');copy.className='btn small';copy.textContent='Copy';copy.setAttribute('aria-label','Copy '+name);copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(name);writeLog('Copied '+name+' to clipboard.')}catch{writeLog('Clipboard unavailable; select and copy '+name+'.')}});
+    const markAvailable=document.createElement('button');markAvailable.className='btn small available';markAvailable.textContent='✓ I checked: available';markAvailable.addEventListener('click',()=>mark(row,'available'));
+    const markTaken=document.createElement('button');markTaken.className='btn small taken';markTaken.textContent='✕ I checked: taken';markTaken.addEventListener('click',()=>mark(row,'taken'));
+    tools.append(badge,copy,markAvailable,markTaken);row.append(info,tools);feed.prepend(row);updateStats();writeLog('Generated candidate: '+name+' · availability not checked.');
+    // Deliberately only generate local strings. No requests are made to Discord or any availability service.
+    timer=setTimeout(addCandidate,850);
   }
-  function dimensions(){const dpr=window.devicePixelRatio||1,r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);return {w:r.width,h:r.height}}
-  function draw(){if(!parsed)return;const {w,h}=dimensions(),lo=Number(document.querySelector('#xmin').value),hi=Number(document.querySelector('#xmax').value);ctx.clearRect(0,0,w,h);if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){status.textContent='End x must be larger than start x.';status.className='status error';return}
-    const N=Math.max(250,Math.floor(w*1.5)),pts=[];let min=Infinity,max=-Infinity;for(let i=0;i<N;i++){const x=lo+(hi-lo)*i/(N-1),y=parsed(x);pts.push([x,y]);if(Number.isFinite(y)&&Math.abs(y)<1e6){min=Math.min(min,y);max=Math.max(max,y)}}if(!Number.isFinite(min)){status.textContent='No finite values in this range. Try another function or x-range.';status.className='status error';return}if(max-min<1e-8){min-=1;max+=1}const pad=(max-min)*.12;min-=pad;max+=pad;const X=x=>(x-lo)/(hi-lo)*w,Y=y=>h-(y-min)/(max-min)*h;
-    ctx.strokeStyle='#303449';ctx.lineWidth=1;ctx.beginPath();if(min<0&&max>0){ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0))}if(lo<0&&hi>0){ctx.moveTo(X(0),0);ctx.lineTo(X(0),h)}ctx.stroke();ctx.strokeStyle='#78f0c2';ctx.lineWidth=2.5;ctx.beginPath();let drawing=false;for(const [x,y] of pts){if(!Number.isFinite(y)||Math.abs(y)>1e6){drawing=false;continue}if(!drawing){ctx.moveTo(X(x),Y(y));drawing=true}else ctx.lineTo(X(x),Y(y))}ctx.stroke();
-  }
-  function update(){try{parsed=compile(formula.value);document.querySelector('#plotLabel').textContent='y = '+formula.value;status.textContent='Function ready. Adjust the x-range if you like.';status.className='status good';draw()}catch(e){parsed=null;document.querySelector('#plotLabel').textContent='Function not plotted';status.textContent=e.message;status.className='status error';ctx.clearRect(0,0,canvas.width,canvas.height)}}
-  document.querySelector('#plotBtn').addEventListener('click',update);formula.addEventListener('keydown',e=>{if(e.key==='Enter')update()});document.querySelector('#xmin').addEventListener('change',draw);document.querySelector('#xmax').addEventListener('change',draw);window.addEventListener('resize',draw);
-  document.querySelector('#imageInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(!window.Tesseract){status.textContent='Image reader did not load. Check your internet connection, then try again.';status.className='status error';return}status.textContent='Reading image…';status.className='status';try{const result=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='Reading image… '+Math.round((m.progress||0)*100)+'%'}});const text=result.data.text.replace(/\s+/g,' ').trim();if(!text)throw Error('No text found. Try a sharper, well-lit image.');formula.value=text;status.textContent='Text recognized—please check it, then plot.';status.className='status good'}catch(err){status.textContent='Could not read that image. Try a clearer crop of the formula.';status.className='status error'}e.target.value=''});
-  function stop(){cancelAnimationFrame(animation);animation=0;if(gain&&audio){gain.gain.cancelScheduledValues(audio.currentTime);gain.gain.setTargetAtTime(0,audio.currentTime,.025)}if(oscillator){try{oscillator.stop(audio.currentTime+.12)}catch{}oscillator=null}document.querySelector('#playBtn').textContent='▶ Play sound'}
-  document.querySelector('#stopBtn').addEventListener('click',stop);
-  document.querySelector('#playBtn').addEventListener('click',async()=>{if(!parsed)update();if(!parsed)return;stop();const lo=Number(document.querySelector('#xmin').value),hi=Number(document.querySelector('#xmax').value);if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){status.textContent='End x must be larger than start x.';status.className='status error';return}audio=audio||new(window.AudioContext||window.webkitAudioContext)();await audio.resume();oscillator=audio.createOscillator();gain=audio.createGain();oscillator.type='sine';gain.gain.value=0;oscillator.connect(gain);gain.connect(audio.destination);oscillator.start();const started=audio.currentTime,duration=8,steps=400;document.querySelector('#playBtn').textContent='♪ Playing…';status.textContent='Playing an 8-second sweep through your function.';status.className='status good';for(let i=0;i<=steps;i++){const t=i/steps,x=lo+(hi-lo)*t,y=parsed(x),safe=Number.isFinite(y)?Math.tanh(y/3):0,freq=220*Math.pow(2,(safe*24)/12);const at=started+t*duration;oscillator.frequency.setTargetAtTime(Math.max(80,Math.min(1200,freq)),at,.012);gain.gain.setTargetAtTime(.14*Math.min(1,t*18,(1-t)*18),at,.01)}animation=requestAnimationFrame(function tick(){if(audio.currentTime>=started+duration){stop();status.textContent='Finished. Change the formula or range and play again.';status.className='status';return}animation=requestAnimationFrame(tick)})});
-  update();
+  function mark(row,status){if(row.dataset.status!=='unverified')return;row.dataset.status=status;checked++;if(status==='available')available++;const badge=row.querySelector('.badge');badge.className='badge '+status;badge.textContent=status==='available'?'Available · manual':'Taken · manual';row.querySelector('.meta').textContent='Manually marked '+status+' · '+stamp();row.querySelectorAll('button').forEach(button=>button.disabled=true);updateStats();writeLog('You manually marked '+row.dataset.name+' as '+status+'.');if(status==='available'&&$('#autoStop').checked)stop('Paused after your manual available mark for '+row.dataset.name+'.')}
+  startBtn.addEventListener('click',()=>{if(running)return;setRunning(true);writeLog('Started local idea generation · no Discord requests.');addCandidate()});
+  pauseBtn.addEventListener('click',()=>{if(running){stop('Paused by you.')}else if(count){setRunning(true);writeLog('Resumed local idea generation.');addCandidate()}});
+  $('#clearBtn').addEventListener('click',()=>{stop('Candidate list cleared.');feed.innerHTML='<div class="empty" id="empty"><div><div class="empty-icon">✳</div>Start an idea hunt to see each candidate appear here.<br>Every result begins as <b>Unverified</b>.</div></div>';used.clear();count=0;checked=0;available=0;updateStats();pauseBtn.disabled=true;$('#runState').textContent='Ready when you are'});
+  $('#clearLogBtn').addEventListener('click',()=>{log.innerHTML='';writeLog('Activity log cleared.')});
 })();
 </script>
 </body>
