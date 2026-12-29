@@ -1,1 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Family dentistry and orthodontics in Middle Village, Queens. Serving local families since 1979.">
+  <title>Constantine Dental | Family Dentistry in Queens</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c3440;
+      --muted: #587078;
+      --teal: #176f70;
+      --teal-dark: #105455;
+      --mint: #e6f1ed;
+      --paper: #f6f7f2;
+      --white: #fff;
+      --line: #dce5df;
+      --gold: #d59a4c;
+      --radius: 18px;
+      --shadow: 0 18px 48px rgba(28, 52, 64, .09);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .7rem 1rem; background: var(--white); }
+    .skip-link:focus { top: 1rem; }
+    .container { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .eyebrow { margin: 0 0 .65rem; color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { max-width: 700px; margin-bottom: 1.2rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 500; letter-spacing: -.045em; }
+    h2 { margin-bottom: .85rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -.025em; }
+    h3 { margin-bottom: .55rem; font-size: 1.08rem; }
+    .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
+    .section { padding: 6rem 0; }
+    .section-heading { max-width: 700px; margin-bottom: 2.5rem; }
+    .section-heading p:last-child { margin-bottom: 0; color: var(--muted); }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .55rem; padding: .75rem 1.2rem; border: 1px solid var(--teal); border-radius: 999px; background: var(--teal); color: var(--white); font-weight: 750; text-decoration: none; transition: background .2s, transform .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--teal-dark); }
+    .button.secondary { border-color: var(--line); background: var(--white); color: var(--ink); }
+    .button.secondary:hover { border-color: var(--teal); color: var(--teal); }
+    .topbar { background: var(--ink); color: #e8f1ed; font-size: .82rem; }
+    .topbar-inner { display: flex; min-height: 38px; align-items: center; justify-content: space-between; gap: 1rem; }
+    .topbar a { text-decoration: none; }
+    .topbar a:hover { text-decoration: underline; }
+    header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(28, 52, 64, .08); background: rgba(246, 247, 242, .95); backdrop-filter: blur(14px); }
+    .nav-wrap { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { display: flex; align-items: center; gap: .8rem; color: var(--ink); text-decoration: none; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--mint); color: var(--teal); }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; line-height: 1.1; }
+    .brand-sub { display: block; margin-top: .2rem; color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 1.5rem; }
+    nav a:not(.button) { color: var(--muted); font-size: .9rem; font-weight: 700; text-decoration: none; }
+    nav a:not(.button):hover { color: var(--teal); }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); cursor: pointer; }
+    .hero { position: relative; overflow: hidden; padding: 6.5rem 0 6rem; }
+    .hero::after { position: absolute; z-index: -1; top: 4%; right: -9rem; width: min(48vw, 600px); aspect-ratio: 1; border: 1px solid rgba(23, 111, 112, .16); border-radius: 50%; box-shadow: 0 0 0 35px rgba(23,111,112,.035), 0 0 0 80px rgba(23,111,112,.025); content: ""; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 3rem; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero .lead { margin-bottom: 1.7rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .hero-note { display: flex; align-items: center; gap: .65rem; margin-top: 1.6rem; color: var(--muted); font-size: .9rem; }
+    .hero-note span { color: var(--gold); letter-spacing: .12em; }
+    .hero-card { position: relative; padding: 2rem; border: 1px solid rgba(28,52,64,.08); border-radius: 25px; background: var(--white); box-shadow: var(--shadow); }
+    .hero-card::before { position: absolute; top: -12px; right: 24px; width: 54px; height: 54px; border-radius: 50%; background: #f7ead7; content: ""; }
+    .hero-card .card-label { margin-bottom: .4rem; color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-card h2 { margin-bottom: .55rem; font-size: 2.1rem; }
+    .price { display: flex; align-items: baseline; gap: .35rem; margin: 1rem 0; color: var(--teal); }
+    .price strong { font-family: Georgia, serif; font-size: 3rem; font-weight: 500; }
+    .price span { color: var(--muted); font-size: .9rem; }
+    .hero-card ul { margin: 0 0 1.35rem; padding: 0; list-style: none; }
+    .hero-card li { display: flex; gap: .65rem; margin: .55rem 0; color: var(--muted); font-size: .93rem; }
+    .hero-card li::before { color: var(--teal); content: "✓"; font-weight: 800; }
+    .hero-card small { display: block; margin-top: .8rem; color: var(--muted); font-size: .77rem; }
+    .trust-row { border-block: 1px solid var(--line); background: rgba(255,255,255,.55); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { padding: 1.35rem 1rem; text-align: center; }
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-item strong { display: block; color: var(--ink); font-size: .98rem; }
+    .trust-item span { color: var(--muted); font-size: .8rem; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 4rem; }
+    .doctor-card { padding: 2rem; border-radius: var(--radius); background: var(--mint); }
+    .doctor-initial { display: grid; width: 58px; height: 58px; margin-bottom: 1.2rem; place-items: center; border-radius: 50%; background: var(--white); color: var(--teal); font-family: Georgia, serif; font-size: 1.4rem; }
+    .doctor-card p { margin-bottom: 0; color: var(--muted); }
+    .about-copy p { color: var(--muted); }
+    .about-copy p + p { margin-top: 1rem; }
+    .language-pill { display: inline-block; margin: .3rem .3rem 0 0; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .services { background: var(--white); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .service-card { padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); transition: box-shadow .2s, transform .2s; }
+    .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .service-icon { display: grid; width: 42px; height: 42px; margin-bottom: 1rem; place-items: center; border-radius: 12px; background: var(--mint); color: var(--teal); font-size: 1.2rem; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .9rem; }
+    .service-card details { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+    .service-card summary { color: var(--teal); font-size: .85rem; font-weight: 750; cursor: pointer; }
+    .service-card details p { padding-top: .6rem; }
+    .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .care-list { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem 1.2rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .care-list li { position: relative; padding-left: 1.2rem; color: var(--muted); }
+    .care-list li::before { position: absolute; left: 0; color: var(--teal); content: "•"; font-weight: 900; }
+    .payment-card { padding: 1.8rem; border-radius: var(--radius); background: var(--mint); }
+    .payment-card p { color: var(--muted); }
+    .payment-card p:last-child { margin-bottom: 0; }
+    .payment-card strong { color: var(--ink); }
+    .location { background: var(--white); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .location-card { padding: 2rem; border: 1px solid var(--line); border-radius: var(--radius); }
+    .address { margin-bottom: 1.2rem; font-size: 1.1rem; font-weight: 700; }
+    .location-card p:not(.address) { color: var(--muted); }
+    .directions { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+    .directions p { margin-bottom: .7rem; font-size: .9rem; }
+    .map-panel { display: flex; min-height: 100%; flex-direction: column; justify-content: space-between; padding: 2rem; overflow: hidden; border-radius: var(--radius); background: linear-gradient(145deg, #dcece5, #eef2e9 55%, #f3e7d7); }
+    .map-art { position: relative; display: grid; min-height: 210px; place-items: center; }
+    .map-art::before, .map-art::after { position: absolute; width: 140%; height: 2px; background: rgba(23,111,112,.23); content: ""; transform: rotate(-18deg); }
+    .map-art::after { transform: rotate(28deg); }
+    .map-pin { position: relative; z-index: 1; display: grid; width: 58px; height: 58px; place-items: center; border: 7px solid rgba(255,255,255,.75); border-radius: 50%; background: var(--teal); color: var(--white); box-shadow: 0 8px 20px rgba(28,52,64,.2); }
+    .map-panel p { margin-bottom: .5rem; font-family: Georgia, serif; font-size: 1.5rem; }
+    .hours-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .hours { width: 100%; border-collapse: collapse; }
+    .hours th, .hours td { padding: .9rem 1.15rem; border-bottom: 1px solid var(--line); text-align: left; }
+    .hours th { color: var(--muted); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    .hours td:last-child { color: var(--teal); font-weight: 750; }
+    .hours tr:last-child td { border-bottom: 0; }
+    .appointment { background: var(--mint); }
+    .appointment-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 3rem; align-items: start; }
+    .appointment-info p { color: var(--muted); }
+    .appointment-info .button { margin-top: .5rem; }
+    .appointment-form { padding: 2rem; border: 1px solid rgba(28,52,64,.08); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: .35rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--ink); font-size: .83rem; font-weight: 750; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: .65rem .75rem; border: 1px solid #cbd9d1; border-radius: 9px; background: #fff; color: var(--ink); }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .form-foot { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+    .form-note { margin: .9rem 0 0; color: var(--muted); font-size: .78rem; }
+    .form-status { min-height: 1.5rem; margin: .6rem 0 0; color: var(--teal-dark); font-size: .88rem; font-weight: 700; }
+    footer { padding: 2.2rem 0; background: var(--ink); color: #e8f1ed; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    footer p { margin: 0; color: #c4d2cc; font-size: .83rem; }
+    footer a { color: var(--white); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: .85rem; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid, .care-grid, .appointment-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero { padding: 4.5rem 0; }
+      .hero-card { max-width: 520px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .location-grid { grid-template-columns: 1fr; }
+      .map-art { min-height: 150px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(3) { border-left: 0; }
+      .trust-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 1.5rem, 1120px); }
+      .topbar-inner { justify-content: center; }
+      .topbar-inner span { display: none; }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; padding: .5rem 1.25rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--paper); }
+      nav.open { display: flex; flex-direction: column; gap: .1rem; }
+      nav a:not(.button) { padding: .7rem .2rem; }
+      nav .button { margin-top: .45rem; }
+      .section { padding: 4rem 0; }
+      .hero { padding: 3.8rem 0; }
+      .hero::after { top: 20%; right: -16rem; width: 450px; }
+      .hero-grid { gap: 2.5rem; }
+      .hero-card, .appointment-form { padding: 1.4rem; }
+      .service-grid { grid-template-columns: 1fr; }
+      .care-list { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-foot { align-items: stretch; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Family dentistry in Queens since 1979</span>
+      <a href="tel:+17188215573">Call our office: (718) 821-5573</a>
+    </div>
+  </div>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Constantine Dental home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.8c1.7-.7 3.2.4 5 .4s3.3-1.1 5-.4c2.3.9 2.5 3.5 1.7 6.2-.6 2-1.3 4.1-2.1 6.1-.6 1.6-1.1 3.2-2.1 3.2-1.3 0-1.2-4.2-2.5-4.2s-1.2 4.2-2.5 4.2c-1 0-1.5-1.6-2.1-3.2-.8-2-1.5-4.1-2.1-6.1C4.5 7.3 4.7 4.7 7 3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <span><span class="brand-name">Constantine Dental</span><span class="brand-sub">Teodora R. Constantinescu, D.D.S., P.C.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#about">Our practice</a>
+        <a href="#services">Services</a>
+        <a href="#location">Location</a>
+        <a href="#hours">Hours</a>
+        <a class="button" href="#appointment">Request an appointment</a>
+      </nav>
+    </div>
+  </header>
 
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">General dentistry &amp; orthodontics</p>
+          <h1>Thoughtful dental care, close to home.</h1>
+          <p class="lead">Welcome to Constantine Dental. Dr. Teodora Constantinescu and our team have cared for families in Queens for more than 30 years, with practical guidance and a gentle approach.</p>
+          <div class="hero-actions">
+            <a class="button" href="#appointment">Request an appointment <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="tel:+17188215573">Call (718) 821-5573</a>
+          </div>
+          <p class="hero-note"><span aria-hidden="true">✦</span> Evening and Saturday hours available</p>
+        </div>
+        <aside class="hero-card" aria-label="New patient offer">
+          <p class="card-label">A warm welcome for new patients</p>
+          <h2>New patient special</h2>
+          <p class="price"><strong>$130</strong><span>for patients without insurance</span></p>
+          <ul>
+            <li>Initial examination</li>
+            <li>Up to four X-rays</li>
+            <li>Cleaning</li>
+          </ul>
+          <a class="button" href="#appointment">Ask about the offer</a>
+          <small>Appointment required. Please call to confirm eligibility and current offer details.</small>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-row" aria-label="Practice highlights">
+      <div class="container trust-grid">
+        <div class="trust-item"><strong>Since 1979</strong><span>Serving Queens families</span></div>
+        <div class="trust-item"><strong>Family care</strong><span>Adults and children</span></div>
+        <div class="trust-item"><strong>On-site lab</strong><span>Crowns, bridges and dentures</span></div>
+        <div class="trust-item"><strong>3 languages</strong><span>English, Italian, Romanian</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="section-heading">
+          <p class="eyebrow">A neighborhood practice</p>
+          <h2>Care that starts with listening.</h2>
+          <p>We want you to understand your options and feel comfortable asking questions at every visit.</p>
+        </div>
+        <div class="about-copy">
+          <div class="doctor-card">
+            <div class="doctor-initial" aria-hidden="true">TC</div>
+            <h3>Dr. Teodora R. Constantinescu</h3>
+            <p>Dr. Constantinescu has treated patients in Queens for over 30 years and is a member of the New York State Dental Association and the American Dental Association.</p>
+          </div>
+          <p>Our practice provides general and cosmetic dentistry, root canal treatment, and orthodontics. Regular dental checkups and cleanings are an important part of maintaining oral health for the whole family.</p>
+          <p>We speak:</p>
+          <span class="language-pill">English</span><span class="language-pill">Italian</span><span class="language-pill">Romanian</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Care for every smile</p>
+          <h2>Our dental services</h2>
+          <p>From preventive visits to restorative and orthodontic care, we can help you plan the next step for your oral health.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon" aria-hidden="true">✦</div><h3>Checkups &amp; cleanings</h3><p>Routine exams, X-rays when appropriate, and professional cleanings for adults and children.</p><details><summary>What to expect</summary><p>We review your dental health, answer questions, and discuss any recommended next steps with you.</p></details></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">＋</div><h3>Restorative dentistry</h3><p>Fillings, crowns, bridges, dentures, and implant restorations to help restore comfort and function.</p><details><summary>On-site dental laboratory</summary><p>Our on-site lab supports crowns, bridges, and dentures. Emergency denture repairs may be available while you wait; please call first.</p></details></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">◌</div><h3>Root canal treatment</h3><p>Endodontic care to address problems inside a tooth and help preserve it when possible.</p><details><summary>Have a concern?</summary><p>Call our office to describe your concern and ask about an evaluation.</p></details></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">◇</div><h3>Cosmetic dentistry</h3><p>Options such as whitening, veneers, and inlays to improve the appearance of your smile.</p><details><summary>Explore your options</summary><p>Every smile is different. We can discuss your goals and explain which options may be appropriate for you.</p></details></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">⌁</div><h3>Orthodontics</h3><p>Orthodontic care, including braces and invisible braces.</p><details><summary>Start a conversation</summary><p>Request a visit to learn about treatment options and what may fit your needs.</p></details></article>
+          <article class="service-card"><div class="service-icon" aria-hidden="true">♡</div><h3>Family dentistry</h3><p>Professional dental care for children and adults, with a focus on lasting oral health.</p><details><summary>New to our office?</summary><p>Call us or send an appointment request. We will help you plan your first visit.</p></details></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="patient-info">
+      <div class="container care-grid">
+        <div>
+          <p class="eyebrow">What we can help with</p>
+          <h2>Complete dental care</h2>
+          <p class="lead">We offer a range of services to support your care at each stage.</p>
+          <ul class="care-list">
+            <li>Initial examinations</li><li>X-rays</li><li>Checkups &amp; cleanings</li><li>Fillings</li><li>Crowns</li><li>Bridges</li><li>Implant restorations</li><li>Dentures</li><li>Root canals</li><li>Orthodontics</li>
+          </ul>
+        </div>
+        <aside class="payment-card">
+          <p class="eyebrow">Payment &amp; insurance</p>
+          <h3>Let's talk through your options.</h3>
+          <p>We accept major credit cards, including American Express and Discover, and all PPO insurance plans.</p>
+          <p><strong>PPO plans include:</strong> Delta, Principal, Connection Dental, Empire Blue Cross/Blue Shield, MetLife, and Guardian.</p>
+          <p>CareCredit financing is available for qualified customers. A senior citizen discount is also offered. Please call to confirm coverage, payment details, and eligibility before your visit.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section location" id="location">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Find us in Middle Village</p>
+          <h2>Our location</h2>
+          <p>Conveniently located near Forest Hills, Rego Park, Woodhaven, Ridgewood, Glendale, Kew Gardens, and Maspeth.</p>
+        </div>
+        <div class="location-grid">
+          <div class="location-card">
+            <p class="address">78-12 Metropolitan Avenue<br>Middle Village, NY 11379</p>
+            <p><strong>Telephone:</strong> <a href="tel:+17188215573">(718) 821-5573</a><br><strong>Email:</strong> <a href="mailto:ConstantinescuDental@gmail.com">ConstantinescuDental@gmail.com</a></p>
+            <div class="directions">
+              <h3>Getting here</h3>
+              <p><strong>By bus:</strong> Take the Q54 along Metropolitan Avenue to Metropolitan Avenue and 78th Street.</p>
+              <p><strong>By subway:</strong> Take the M train to Middle Village–Metropolitan Avenue, then the Q54 bus west to 78th Street.</p>
+              <p><strong>By car:</strong> Street parking is available on nearby side streets and at meters along Metropolitan Avenue.</p>
+            </div>
+          </div>
+          <div class="map-panel">
+            <div class="map-art" aria-hidden="true"><div class="map-pin">⌖</div></div>
+            <div><p>Visit Constantine Dental</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=78-12+Metropolitan+Avenue%2C+Middle+Village%2C+NY+11379" target="_blank" rel="noopener noreferrer">Open directions in Google Maps <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hours">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Plan your visit</p>
+          <h2>Office hours</h2>
+          <p>Hours may change. Please call our office to confirm availability before you visit.</p>
+        </div>
+        <div class="hours-wrap">
+          <table class="hours">
+            <thead><tr><th scope="col">Day</th><th scope="col">Office hours</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>2:00 pm – 7:00 pm</td></tr>
+              <tr><td>Tuesday</td><td>10:00 am – 2:00 pm</td></tr>
+              <tr><td>Wednesday</td><td>Closed</td></tr>
+              <tr><td>Thursday</td><td>10:00 am – 2:00 pm</td></tr>
+              <tr><td>Friday</td><td>3:00 pm – 7:00 pm</td></tr>
+              <tr><td>Saturday</td><td>10:00 am – 2:00 pm</td></tr>
+              <tr><td>Sunday</td><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section appointment" id="appointment">
+      <div class="container appointment-grid">
+        <div class="appointment-info">
+          <p class="eyebrow">We'd be glad to hear from you</p>
+          <h2>Request an appointment</h2>
+          <p>Share a few details and your email app will open with a message addressed to our office. We will follow up to confirm a date and time.</p>
+          <p>Prefer to speak with us? Call during office hours at <a href="tel:+17188215573">(718) 821-5573</a>.</p>
+          <a class="button secondary" href="mailto:ConstantinescuDental@gmail.com">Email the office</a>
+        </div>
+        <form class="appointment-form" id="appointment-form">
+          <div class="form-grid">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="contact">Phone or email</label><input id="contact" name="contact" autocomplete="email" required></div>
+            <div class="field"><label for="service">What would you like to discuss?</label><select id="service" name="service" required><option value="" selected disabled>Select a service</option><option>Checkup or cleaning</option><option>New patient visit</option><option>Restorative dentistry</option><option>Root canal treatment</option><option>Cosmetic dentistry</option><option>Orthodontics</option><option>Other dental question</option></select></div>
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+            <div class="field full"><label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Share a preferred time or a brief note. Please do not include sensitive health information."></textarea></div>
+          </div>
+          <div class="form-foot"><button class="button" type="submit">Continue to email <span aria-hidden="true">→</span></button></div>
+          <p class="form-note">This form opens your email app; it does not send or store information on this website. Your appointment is not confirmed until our office contacts you.</p>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Constantine Dental · Teodora R. Constantinescu, D.D.S., P.C.</p>
+      <div class="footer-links"><a href="tel:+17188215573">(718) 821-5573</a><a href="mailto:ConstantinescuDental@gmail.com">Email us</a><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#site-nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      siteNav.classList.toggle('open', !isOpen);
+    });
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        siteNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      }
+    });
+    const dateInput = document.querySelector('#date');
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.querySelector('#year').textContent = String(today.getFullYear());
+    document.querySelector('#appointment-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = `Appointment request - ${data.get('name')}`;
+      const lines = [
+        `Name: ${data.get('name')}`,
+        `Phone or email: ${data.get('contact')}`,
+        `Service: ${data.get('service')}`,
+        `Preferred date: ${data.get('date') || 'No date selected'}`,
+        `Additional note: ${data.get('message') || 'None'}`
+      ];
+      document.querySelector('#form-status').textContent = 'Your email app should open with your appointment request. Please send the email to contact our office.';
+      window.location.href = `mailto:ConstantinescuDental@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    });
+  </script>
+</body>
+</html>
